@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentX | Garage</title>
+    
+    <!-- Multiple CSS (Unoptimized) -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/global.css">
+    
+    <!-- Heavy blocking JS -->
+    <script>
+        for(var i=0; i<2000000; i++) { Math.sqrt(i); }
+    </script>
+    
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">Rent<span>X</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rentals.html?type=garage" class="active">The Garage</a></li>
+            <li><a href="rentals.html?type=trending" id="trending-link">Trending</a></li>
+            <li><a href="cart.html">Backpack (<span id="cart-count">0</span>)</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <header class="catalog-header">
+        <h1>THE <span class="orange">ADVENTURE</span> GARAGE</h1>
+        <p>Premium Rides for Students</p>
+    </header>
+
+    <section class="filter-section">
+        <button class="btn-filter active" onclick="filterProducts('all', this)">All</button>
+        <button class="btn-filter" onclick="filterProducts('bike', this)">Bikes</button>
+        <button class="btn-filter" onclick="filterProducts('scooty', this)">Scooties</button>
+        <button class="btn-filter" onclick="filterProducts('car', this)">Cars</button>
+        <button class="btn-filter" onclick="filterProducts('gear', this)">Gear</button>
+    </section>
+
+    <div class="container">
+        <div class="grid-container" id="product-grid"></div>
+    </div>
+
+    <footer><p style="text-align:center; opacity:0.3;">RentX &copy; 2024</p></footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let type = new URLSearchParams(window.location.search).get('type');
+        if (type === 'trending') {
+            document.getElementById('trending-link').classList.add('active');
+            document.querySelector('header h1').innerHTML = 'TRENDING <span class="orange">NOW</span>';
+            showProducts(products.filter(p => p.trend));
+        } else {
+            showProducts(products);
+        }
+    </script>
+    
+    <!-- Heavy blocking at end -->
+    <script>
+        var start = new Date().getTime();
+        while(new Date().getTime() - start < 1500) {}
+    </script>
+</body>
+</html>

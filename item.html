@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentX | Details</title>
+    
+    <!-- Multiple CSS (Unoptimized) -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Heavy blocking JS -->
+    <script>
+        var arr = [];
+        for(var i=0; i<2500000; i++) { arr.push(i * Math.random()); }
+        var sum = arr.reduce(function(a,b){return a+b;},0);
+    </script>
+    
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    
+    <style>
+        .back-btn { position:fixed; top:90px; left:20px; background:var(--primary); color:white; padding:10px 20px; border-radius:30px; text-decoration:none; font-weight:700; }
+        body { padding-top:80px; }
+        .item-detail-page { padding:30px 5% 60px; }
+        .item-wrapper { display:flex; gap:40px; flex-wrap:wrap; }
+        .item-media { flex:1; }
+        .item-media img { width:100%; border-radius:25px; }
+        .item-details { flex:1; }
+        .item-details h1 { font-family:'Bebas Neue'; font-size:3rem; }
+        .spec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px 0; }
+        .spec-box { background:#1a1a1a; padding:12px; border-radius:10px; }
+        .spec-box span { display:block; font-size:0.7rem; color:#fff; text-transform:uppercase; }
+        .booking-card { background:#111; padding:25px; border-radius:20px; margin-top:20px; }
+        .booking-card input { width:70px; padding:10px; background:#000; border:2px solid var(--primary); color:white; border-radius:10px; text-align:center; }
+        .total-row { display:flex; justify-content:space-between; font-size:2rem; font-weight:900; border-top:1px solid #222; padding-top:20px; margin-top:20px; }
+    </style>
+</head>
+<body>
+    <a href="rentals.html" class="back-btn">← Back</a>
+
+    <nav id="navbar">
+        <div class="logo">Rent<span>X</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rentals.html">Garage</a></li>
+            <li><a href="cart.html">Backpack (<span id="cart-count">0</span>)</a></li>
+        </ul>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <div class="item-detail-page" id="product-detail"></div>
+
+    <footer><p style="text-align:center; opacity:0.4;">&copy; 2024</p></footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>loadDetails();</script>
+    
+    <!-- Heavy blocking at end -->
+    <script>
+        var start = new Date().getTime();
+        while(new Date().getTime() - start < 1500) {}
+    </script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+/* 
+    RENTX MAIN STYLESHEET - ULTIMATE CINEMATIC EDITION
+    Fixes: Grids, Image Stretching, Left-alignment, and Spacing.
+*/
+
+/* --- 1. HERO SECTION (Full Background) --- */
+.hero-full-bg {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.92) 35%, rgba(0,0,0,0.4) 100%), 
+                url('../images/thar-rox.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-top: 0;
+    animation: heroFadeIn 1.2s ease-out;
+}
+
+@keyframes heroFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hero-overlay {
+    width: 100%;
+    padding: 0 8%;
+}
+
+.hero-content {
+    padding: 0;
+    max-width: 850px;
+    animation: slideInLeft 1s ease-out 0.3s both;
+}
+
+.hero-content h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 7.5rem;
+    line-height: 0.85;
+    margin: 20px 0;
+    text-shadow: 2px 2px 40px rgba(0,0,0,0.8);
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+    max-width: 550px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    animation: fadeInUp 0.8s ease-out 0.9s both;
+}
+
+/* --- 2. GRID SYSTEM --- */
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.features-grid, .adventure-grid, .grid-container, .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+/* --- 3. CARD STYLING --- */
+.card, .f-card, .adv-card {
+    background: var(--card-bg);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid #1a1a1a;
+    transition: var(--transition);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover, .f-card:hover, .adv-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 30px rgba(255, 77, 0, 0.15);
+}
+
+/* TRENDING SECTION */
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.trend-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #1a1a1a;
+    transition: var(--transition);
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+}
+
+.trend-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.trend-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.trend-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.trend-info h3 {
+    font-size: 1.1rem;
+    margin: 8px 0;
+}
+
+.trend-info p {
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.trend-info p span {
+    font-size: 0.7rem;
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+.trend-info .badge {
+    font-size: 0.6rem;
+    padding: 4px 10px;
+}
+
+.f-card {
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.f-card .f-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.f-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.f-card p {
+    color: #888;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Adventure Cards */
+.adv-card {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 30px;
+    min-height: 400px;
+}
+
+.adv-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.adv-card:hover img {
+    transform: scale(1.15);
+}
+
+.adv-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    text-align: left;
+    transition: var(--transition);
+}
+
+.adv-card:hover .adv-overlay {
+    background: linear-gradient(transparent, rgba(255,77,0,0.9));
+}
+
+.adv-card:hover .adv-overlay h3,
+.adv-card:hover .adv-overlay p,
+.adv-card:hover .adv-overlay a {
+    color: #fff !important;
+}
+
+.adv-overlay h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.adv-overlay p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.adv-overlay a {
+    color: var(--primary);
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* --- 4. HOW IT WORKS STEPS --- */
+.step {
+    position: relative;
+    padding: 40px;
+    background: #0f0f0f;
+    border-radius: 25px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.step:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border: 1px solid var(--primary-glow);
+}
+
+.step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: rgba(255, 77, 0, 0.08);
+    position: absolute;
+    top: 5px;
+    left: 20px;
+    line-height: 1;
+}
+
+.step h3 {
+    font-size: 1.5rem;
+    margin: 20px 0 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.step p {
+    color: #888;
+    font-size: 0.95rem;
+}
+
+/* --- 5. STATS SECTION --- */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 100px 0;
+    text-align: center;
+    border-top: 1px solid #1a1a1a;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.stat-item {
+    animation: pulse 2s infinite;
+}
+
+.stat-item:nth-child(2) { animation-delay: 0.3s; }
+.stat-item:nth-child(3) { animation-delay: 0.6s; }
+
+.stat-item h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.stat-item p {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* --- 6. ITEM DETAIL PAGE --- */
+.item-container {
+    padding: 150px 8% 80px;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.item-wrapper {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    animation: fadeInUp 0.8s ease-out;
+    width: 100%;
+}
+
+.item-media {
+    flex: 1.2;
+    min-width: 400px;
+}
+
+.item-media > div {
+    width: 100%;
+    height: 500px;
+    border-radius: 35px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #222;
+}
+
+.item-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 35px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+    transition: var(--transition);
+}
+
+.item-media img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 40px 80px rgba(255, 77, 0, 0.2);
+}
+
+.item-details {
+    flex: 1;
+    min-width: 400px;
+}
+
+.item-details h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 0.9;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.item-details p {
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+/* Spec Grid */
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.spec-box {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #222;
+    text-align: left;
+    transition: var(--transition);
+}
+
+.spec-box:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.spec-box span {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.5;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.spec-box strong {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Booking Card */
+.booking-card {
+    background: #0d0d0d;
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid #222;
+    margin-top: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.booking-card label {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.booking-card input {
+    width: 80px;
+    padding: 12px;
+    background: #000;
+    border: 2px solid var(--primary);
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.booking-card input:focus {
+    outline: none;
+    box-shadow: 0 0 20px rgba(255, 77, 0, 0.3);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.5rem;
+    font-weight: 900;
+    border-top: 1px solid #222;
+    padding-top: 25px;
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+}
+
+/* --- 7. CART PAGE --- */
+.cart-wrapper {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    padding: 120px 8% 100px;
+}
+
+.cart-items-box {
+    flex: 2;
+    min-width: 350px;
+}
+
+.cart-item-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #111;
+    padding: 25px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #1a1a1a;
+    transition: var(--transition);
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+.cart-item-card:hover {
+    border-color: var(--primary);
+    transform: translateX(10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.cart-item-card img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.cart-item-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.cart-item-card p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.cart-summary-card {
+    flex: 1;
+    min-width: 320px;
+    background: #111;
+    padding: 40px;
+    border-radius: 35px;
+    border: 1px solid #222;
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+    animation: fadeInScale 0.8s ease-out 0.3s both;
+}
+
+.summary-details div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.promo-section {
+    margin: 30px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.promo-section input {
+    flex: 1;
+    padding: 15px;
+    background: #000;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 12px;
+    outline: none;
+}
+
+.promo-section input:focus {
+    border-color: var(--primary);
+}
+
+.grand-total {
+    font-size: 2.5rem;
+    font-weight: 900;
+}
+
+/* --- 8. CONTACT PAGE --- */
+.contact-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 120px 8% 100px;
+}
+
+.contact-form {
+    flex: 2;
+    min-width: 350px;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 18px;
+    background: #111;
+    border: 1px solid #222;
+    color: white;
+    border-radius: 15px;
+    outline: none;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(255, 77, 0, 0.2);
+    background: #161616;
+}
+
+.contact-info-card {
+    flex: 1;
+    min-width: 300px;
+    background: linear-gradient(145deg, var(--primary), #cc3e00);
+    padding: 50px;
+    border-radius: 35px;
+    color: white;
+    box-shadow: 0 30px 60px rgba(255, 77, 0, 0.3);
+    height: fit-content;
+    animation: slideInRight 0.8s ease-out 0.3s both, glow 3s infinite;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 80px rgba(255, 77, 0, 0.5);
+}
+
+.contact-info-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    margin-bottom: 30px;
+}
+
+.info-item span {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.8;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.info-item p {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.working-hours {
+    background: rgba(0,0,0,0.15);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.working-hours h4 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.working-hours p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+/* --- 9. RENTALS PAGE --- */
+.catalog-header {
+    padding: 140px 8% 40px;
+    text-align: center;
+    background: linear-gradient(to bottom, #050505, #0a0a0a);
+}
+
+.catalog-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5.5rem;
+    line-height: 1;
+    letter-spacing: 2px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.catalog-header p {
+    opacity: 0.6;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 15px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.filter-section {
+    padding: 25px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    background: #0a0a0a;
+    position: sticky;
+    top: 80px;
+    z-index: 100;
+    border-bottom: 1px solid #111;
+}
+
+.btn-filter {
+    background: rgba(255,255,255,0.03);
+    color: #777;
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 1px solid #222;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.btn-filter.active, .btn-filter:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 5px 20px rgba(255, 77, 0, 0.4);
+    transform: translateY(-3px);
+}
+
+.grid-container {
+    padding: 60px 0;
+}
+
+.card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.card-img-box {
+    height: 220px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #000;
+}
+
+.card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover .card-img-box img {
+    transform: scale(1.15);
+}
+
+.card-info {
+    padding: 25px;
+}
+
+.card-info .category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--primary);
+}
+
+.card-info h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+}
+
+.card-info .price {
+    font-weight: 900;
+    font-size: 1.3rem;
+}
+
+.card-info .price span {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+/* --- 10. RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .hero-content h1 { font-size: 5rem; }
+    .container { padding: 0 15px; }
+}
+
+@media (max-width: 768px) {
+    body { overflow-x: hidden; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-full-bg { text-align: center; justify-content: center; }
+    .hero-overlay { padding: 0 5%; }
+    .hero-btns { justify-content: center; flex-direction: column; align-items: center; gap: 12px; }
+    .hero-btns .btn-primary, .hero-btns .btn-outline { width: 100%; max-width: 220px; text-align: center; padding: 12px 24px; }
+    .hero-content p { font-size: 0.9rem; }
+    .stats { flex-direction: column; gap: 40px; padding: 50px 5%; }
+    .features-grid, .adventure-grid, .grid-container, .steps-grid { grid-template-columns: 1fr; gap: 15px; }
+    .adventure-card { min-height: 220px; }
+    .section-title h2 { font-size: 2rem; }
+    .section-title { margin-bottom: 30px; }
+    .stat-item h2 { font-size: 3rem; }
+    .stat-item p { font-size: 0.7rem; }
+    .step { padding: 20px 12px; border-radius: 18px; }
+    .step-num { font-size: 2.5rem; }
+    .step h3 { font-size: 1.1rem; }
+    .step p { font-size: 0.8rem; }
+    .f-card { padding: 20px 12px; border-radius: 20px; }
+    .f-card .f-icon { font-size: 2.5rem; }
+    .f-card h3 { font-size: 1.1rem; }
+    .f-card p { font-size: 0.8rem; }
+    .footer-flex { flex-direction: column; text-align: center; gap: 25px; padding: 40px 5% 20px; }
+    .footer-links { text-align: center; }
+    .footer-about, .footer-links { min-width: 100%; }
+    .contact-wrapper { flex-direction: column; padding: 80px 5% 40px; gap: 25px; }
+    .contact-form { min-width: 100%; }
+    .contact-info-card { margin-top: 0; padding: 25px; border-radius: 25px; }
+    .contact-info-card h3 { font-size: 1.8rem; }
+    .item-wrapper { flex-direction: column; padding: 80px 5% 40px; gap: 20px; }
+    .item-media, .item-details { min-width: 100%; }
+    .item-media img { height: 200px; border-radius: 20px; }
+    .item-details h1 { font-size: 2rem; }
+    .spec-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; }
+    .cart-wrapper { flex-direction: column; padding: 100px 5% 40px; gap: 25px; }
+    .cart-items-box, .cart-summary-card { min-width: 100%; }
+    .cart-summary-card { position: static; padding: 20px; border-radius: 25px; }
+    .catalog-header { padding: 90px 5% 25px; }
+    .catalog-header h1 { font-size: 2.2rem; }
+    .catalog-header p { font-size: 0.75rem; letter-spacing: 2px; }
+    .filter-section { padding: 12px 3%; gap: 6px; }
+    .btn-filter { padding: 8px 14px; font-size: 0.6rem; border-radius: 30px; }
+    .grid-container { padding: 25px 0; gap: 15px; }
+    .card { border-radius: 20px; }
+    .card-img-box { height: 160px; border-radius: 15px; }
+    .card-info { padding: 12px; }
+    .card-info h3 { font-size: 1rem; }
+    .card-info .price { font-size: 1rem; }
+    .card-info .category { font-size: 0.6rem; }
+    .btn-primary { padding: 10px 18px; font-size: 0.7rem; }
+    .adv-overlay { padding: 20px; }
+    .adv-overlay h3 { font-size: 1.5rem; }
+    .adv-overlay p { font-size: 0.8rem; }
+    .booking-card { padding: 15px; border-radius: 18px; }
+    .total-row { font-size: 1.5rem; }
+    .trending-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .trend-card img { height: 120px; }
+    .trend-info { padding: 12px; }
+    .trend-info h3 { font-size: 0.95rem; }
+    .trend-info p { font-size: 0.9rem; }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 1.8rem; }
+    .hero-content p { font-size: 0.8rem; margin-bottom: 25px; }
+    .badge { font-size: 0.55rem; padding: 4px 10px; }
+    .btn-primary { padding: 8px 16px; font-size: 0.65rem; border-radius: 25px; }
+    .btn-outline { padding: 8px 20px; font-size: 0.65rem; }
+    .section-title h2 { font-size: 1.6rem; }
+    .stat-item h2 { font-size: 2.2rem; }
+    .stat-item p { font-size: 0.6rem; letter-spacing: 1px; }
+    .step { padding: 15px 10px; border-radius: 15px; }
+    .step-num { font-size: 2rem; }
+    .f-card { padding: 15px 10px; border-radius: 15px; }
+    .f-card .f-icon { font-size: 2rem; }
+    .f-card h3 { font-size: 1rem; }
+    .f-card p { font-size: 0.75rem; }
+    .item-details h1 { font-size: 1.6rem; }
+    .spec-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
+    .spec-box { padding: 6px; border-radius: 6px; }
+    .spec-box span { font-size: 0.4rem; }
+    .spec-box strong { font-size: 0.55rem; }
+    .booking-card input { width: 50px; padding: 5px; font-size: 0.75rem; }
+    .cart-wrapper { padding: 90px 4% 30px; gap: 20px; }
+    .cart-item-card { flex-direction: column; text-align: center; padding: 12px; border-radius: 15px; }
+    .cart-item-card img { width: 100%; height: 100px; border-radius: 10px; }
+    .cart-item-card h3 { font-size: 0.95rem; }
+    .cart-item-card p { font-size: 0.75rem; }
+    .cart-item-card .orange { font-size: 1.2rem; }
+    .cart-summary-card { padding: 15px; border-radius: 18px; }
+    .promo-section { flex-direction: column; gap: 8px; }
+    .promo-section input { width: 100%; padding: 10px; font-size: 0.8rem; }
+    .promo-section .btn-primary { width: 100%; padding: 10px; font-size: 0.7rem; }
+    .grand-total { font-size: 1.6rem; }
+    .catalog-header h1 { font-size: 1.8rem; }
+    .catalog-header p { font-size: 0.65rem; letter-spacing: 1px; }
+    .filter-section { padding: 10px 2%; gap: 5px; flex-wrap: wrap; justify-content: center; }
+    .btn-filter { padding: 6px 12px; font-size: 0.55rem; }
+    .card-img-box { height: 130px; border-radius: 12px; }
+    .card-info h3 { font-size: 0.9rem; }
+    .card-info .price { font-size: 0.9rem; }
+    .card-info .category { font-size: 0.5rem; }
+    .card-info .btn-primary { padding: 8px 12px; font-size: 0.6rem; }
+    .footer-bottom { font-size: 0.6rem; padding-top: 15px; }
+    .contact-form input, .contact-form textarea { padding: 10px; font-size: 0.8rem; border-radius: 10px; }
+    .contact-form .btn-primary { padding: 12px; font-size: 0.75rem; }
+    .contact-info-card { padding: 18px; border-radius: 18px; }
+    .contact-info-card h3 { font-size: 1.5rem; }
+    .info-item { margin-bottom: 20px; }
+    .info-item span { font-size: 0.55rem; }
+    .info-item p { font-size: 0.85rem; }
+    .working-hours { padding: 12px; }
+    .working-hours h4 { font-size: 0.75rem; }
+    .working-hours p { font-size: 0.7rem; }
+    .trending-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .trend-card img { height: 100px; }
+    .trend-info { padding: 10px; }
+    .trend-info h3 { font-size: 0.85rem; margin: 5px 0; }
+    .trend-info p { font-size: 0.8rem; }
+    .trend-info .badge { font-size: 0.5rem; padding: 3px 8px; }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentX | Your Weekend, Our Gear</title>
+    
+    <!-- Multiple render-blocking CSS (Unoptimized) -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Large blocking JS in head (Unoptimized) -->
+    <script>
+        // Heavy synchronous blocking code (makes page very slow)
+        var heavyData = [];
+        for(var i=0; i<3000000; i++) {
+            heavyData.push({index: i, value: Math.random() * 10000});
+        }
+        var total = 0;
+        for(var i=0; i<heavyData.length; i++) {
+            total += heavyData[i].value;
+        }
+        console.log("Processing complete: " + total);
+    </script>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Google Fonts - render blocking -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Blocking inline script before body content -->
+    <script>
+        document.write('<div style="display:none;">');
+        for(var i=0; i<100000; i++) {
+            document.write('<span></span>');
+        }
+        document.write('</div>');
+    </script>
+
+    <nav id="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            Rent<span>X</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rentals.html?type=garage">The Garage</a></li>
+            <li><a href="rentals.html?type=trending">Trending</a></li>
+            <li><a href="cart.html">Backpack (<span id="cart-count">0</span>)</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="rentals.html" class="btn-primary">Get Gear</a>
+        </div>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <header class="hero-full-bg">
+        <div class="hero-overlay">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="badge" data-aos="fade-down">#1 Student Rental Service</span>
+                    <h1 data-aos="fade-up" data-aos-delay="100">YOUR WEEKEND,<br><span class="orange">OUR GEAR.</span></h1>
+                    <p data-aos="fade-up" data-aos-delay="200">Don't let expensive prices stop your adventure. Rent premium Thars, Bullets, and Camping Gear at student-friendly rates. Zero deposit, zero hassle.</p>
+                    <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
+                        <a href="rentals.html" class="btn-primary">Explore Garage</a>
+                        <a href="#how-it-works" class="btn-outline">How it Works</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Why Choose <span class="orange">RentX?</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100" style="opacity: 0.6;">We built this for the dreamers on a budget.</p>
+            </div>
+            <div class="features-grid">
+                <div class="f-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="f-icon">🆔</div>
+                    <h3>Student ID Only</h3>
+                    <p>No heavy security deposits. Just verify your college ID and you're ready to roll.</p>
+                </div>
+                <div class="f-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="f-icon">🛡️</div>
+                    <h3>Full Safety Gear</h3>
+                    <p>Complimentary premium helmets, riding jackets, and gloves with every booking.</p>
+                </div>
+                <div class="f-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="f-icon">🚚</div>
+                    <h3>Hostel Delivery</h3>
+                    <p>We deliver and pick up your ride right from your hostel gate at no extra cost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #050505;">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Pick Your <span class="orange">Terrain</span></h2>
+            </div>
+            <div class="adventure-grid">
+                <div class="adv-card" data-aos="flip-left" data-aos-delay="100">
+                    <img src="images/thar-rox.jpg" alt="Offroad">
+                    <div class="adv-overlay">
+                        <h3>4x4 Off-Roading</h3>
+                        <p>Thar Roxx, Jimny, Gurkha</p>
+                        <a href="rentals.html" class="orange" style="font-weight: 800; text-decoration: none;">View Cars →</a>
+                    </div>
+                </div>
+                <div class="adv-card" data-aos="flip-left" data-aos-delay="200">
+                    <img src="images/RE Himalayan 450.avif" alt="Bikes">
+                    <div class="adv-overlay">
+                        <h3>Mountain Cruising</h3>
+                        <p>Himalayan 450, Classic 350</p>
+                        <a href="rentals.html" class="orange" style="font-weight: 800; text-decoration: none;">View Bikes →</a>
+                    </div>
+                </div>
+                <div class="adv-card" data-aos="flip-left" data-aos-delay="300">
+                    <img src="images/tent.jpg" alt="Camping">
+                    <div class="adv-overlay">
+                        <h3>Wild Camping</h3>
+                        <p>Tents, Suits, Gadgets</p>
+                        <a href="rentals.html" class="orange" style="font-weight: 800; text-decoration: none;">View Gear →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING SECTION -->
+    <section class="section-padding" style="background: #0a0a0a;">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Trending <span class="orange">Now</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100" style="opacity: 0.6;">Most popular picks this month</p>
+            </div>
+            <div class="trending-grid">
+                <a href="item.html?id=16" class="trend-card" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/thar-rox.jpg" alt="Thar Roxx">
+                    <div class="trend-info">
+                        <span class="badge">CAR</span>
+                        <h3>Thar Roxx</h3>
+                        <p class="orange">₹3500<span>/day</span></p>
+                    </div>
+                </a>
+                <a href="item.html?id=1" class="trend-card" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/RE Himalayan 450.avif" alt="Himalayan">
+                    <div class="trend-info">
+                        <span class="badge">BIKE</span>
+                        <h3>Himalayan 450</h3>
+                        <p class="orange">₹1200<span>/day</span></p>
+                    </div>
+                </a>
+                <a href="item.html?id=23" class="trend-card" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="images/gopro.jpg" alt="GoPro">
+                    <div class="trend-info">
+                        <span class="badge">GEAR</span>
+                        <h3>GoPro Hero 11</h3>
+                        <p class="orange">₹700<span>/day</span></p>
+                    </div>
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="rentals.html" class="btn-primary">View All Gear</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">How It <span class="orange">Works?</span></h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step" data-aos="fade-right" data-aos-delay="100">
+                    <span class="step-num">01</span>
+                    <h3>Select Gear</h3>
+                    <p>Choose your ride from our massive garage of 4x4s and Bullets.</p>
+                </div>
+                <div class="step" data-aos="fade-right" data-aos-delay="200">
+                    <span class="step-num">02</span>
+                    <h3>Verify ID</h3>
+                    <p>Quick student KYC for a zero-deposit booking experience.</p>
+                </div>
+                <div class="step" data-aos="fade-right" data-aos-delay="300">
+                    <span class="step-num">03</span>
+                    <h3>Start Trip</h3>
+                    <p>Get gate delivery and start your epic weekend adventure!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" style="background: #000;">
+        <div class="container" style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 50px;">
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+                <h2 class="orange">5000+</h2>
+                <p>Trips Done</p>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+                <h2 class="orange">1200+</h2>
+                <p>Students</p>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+                <h2 class="orange">50+</h2>
+                <p>Campuses</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-flex">
+                <div class="footer-about">
+                    <div class="logo">Rent<span>X</span></div>
+                    <p style="opacity: 0.5; margin-top: 15px;">Fueling the student adventure spirit across India.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                    <a href="rentals.html" style="display:block; color: #777; text-decoration: none; margin-bottom: 10px;">Garage</a>
+                    <a href="contact.html" style="display:block; color: #777; text-decoration: none; margin-bottom: 10px;">Support</a>
+                    <a href="cart.html" style="display:block; color: #777; text-decoration: none;">Backpack</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 RentX Adventure Services. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/heavy-logic.js"></script>
+    <script src="js/script.js"></script>
+    
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const pageType = urlParams.get('type');
+        
+        if (pageType === 'trending') {
+            window.location.href = 'rentals.html?type=trending';
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Update Cart Count
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('rentx_cart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+        updateCartCount();
+    </script>
+    
+    <!-- Heavy blocking script at end (Unoptimized) -->
+    <script>
+        // More artificial delays to slow down page
+        var start = new Date().getTime();
+        while(new Date().getTime() - start < 2000) {} // 2 second blocking
+    </script>
+</body>
+</html>
